@@ -1,26 +1,119 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ================= GLOBAL RESET ================= */
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  background: #FFF0F6;
+  color: #D81B60;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden; /* prevent horizontal scroll */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ================= CONTAINERS ================= */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem; /* mobile padding */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@media (min-width: 768px) {
+  .container { padding: 0 2rem; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ================= TYPOGRAPHY ================= */
+.text-center { text-align: center; }
+
+h1 { font-size: clamp(1.5rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.25rem, 4vw, 2.5rem); }
+h3 { font-size: clamp(1rem, 3.5vw, 2rem); }
+p  { font-size: clamp(0.9rem, 2.5vw, 1.2rem); }
+
+/* ================= BUTTONS ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: #FF69B4;
+  color: white;
+  font-weight: bold;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(255,105,180,0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+  max-width: 250px;
+  text-align: center;
 }
+
+.btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(255,105,180,0.4); }
+
+/* ================= CARDS ================= */
+.card {
+  background: white;
+  padding: 2rem;
+  border-radius: 24px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.card:hover { transform: translateY(-8px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+
+@media(max-width:640px) { .card { padding: 1rem; } }
+
+/* ================= GRIDS ================= */
+.grid { display: grid; gap: 2rem; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+
+/* ================= MEDIA ================= */
+img, picture, video { max-width: 100%; height: auto; display: block; }
+
+/* ================= FLEX ================= */
+.flex { display: flex; flex-wrap: wrap; }
+
+/* ================= LINKS ================= */
+a { text-decoration: none; color: inherit; }
+
+/* ================= SPACING ================= */
+.mt-1 { margin-top:0.25rem; } .mt-2{ margin-top:0.5rem; } .mt-4{ margin-top:1rem; }
+.mb-1{ margin-bottom:0.25rem; } .mb-2{ margin-bottom:0.5rem; } .mb-4{ margin-bottom:1rem; }
+
+/* ================= RESPONSIVE NAVBAR HELPERS ================= */
+.hide-mobile { display: none; }
+.show-mobile { display: block; }
+
+@media(min-width:768px) {
+  .hide-mobile { display: block; }
+  .show-mobile { display: none; }
+}
+
+
+
+/* ================= RESPONSIVE HELPERS ================= */
+.hide-mobile { display: none; }
+.show-mobile { display: block; }
+
+@media (min-width: 768px) {
+  .hide-mobile { display: block; }
+  .show-mobile { display: none; }
+}
+
+/* Prevent horizontal scroll */
+html, body { overflow-x: hidden; }
+
+/* Typography scaling */
+h1 { font-size: clamp(2rem, 10vw, 3rem); text-align: center; }
+h2 { font-size: clamp(1.25rem, 6vw, 2.5rem); text-align: center; }
+p  { font-size: clamp(0.9rem, 4vw, 1.2rem); text-align: center; }
+
+/* Flex helper for mobile wrapping */
+.flex-wrap { display: flex; flex-wrap: wrap; }
